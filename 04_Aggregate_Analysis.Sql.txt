@@ -1,0 +1,338 @@
+```sql
+-- ============================================================
+-- PROJECT NAME : Banking Transactions Analysis
+-- DATABASE     : BankingAnalysis
+-- TOOL         : Microsoft SQL Server (SSMS)
+-- FILE NAME    : 04_Aggregate_Analysis.Sql
+-- ============================================================
+
+-- STEP 7: AGGREGATE ANALYSIS
+--
+-- In this stage, we perform aggregate analysis on the
+-- banking transaction dataset.
+--
+-- The objective is to calculate important business metrics
+-- such as total transactions, total transaction amount,
+-- average transaction amount, and highest and lowest
+-- transaction values.
+--
+-- We also perform customer-wise, branch-wise, and
+-- transaction-type-wise analysis to understand banking
+-- activities and transaction patterns.
+--
+-- SQL aggregate functions are used to summarize the data
+-- and generate meaningful business insights.
+--
+-- CONCEPTS USED:
+-- 1. COUNT()
+-- 2. SUM()
+-- 3. AVG()
+-- 4. MIN()
+-- 5. MAX()
+-- 6. GROUP BY
+-- 7. HAVING
+-- 8. WHERE
+--
+-- NOTE:
+-- All queries in this section retrieve summarized
+-- information without modifying the original records.
+
+
+USE BankingAnalysis;
+
+
+-- ============================================================
+-- SECTION 1: OVERALL TRANSACTION ANALYSIS
+-- ============================================================
+
+-- Q1. Find the total number of banking transactions.
+SELECT COUNT(*) AS Total_Transactions
+FROM BankTransactions;
+
+
+-- Q2. Calculate the total amount of all transactions.
+SELECT SUM(Amount) AS Total_Transaction_Amount
+FROM BankTransactions;
+
+
+-- Q3. Calculate the average transaction amount.
+SELECT AVG(Amount) AS Average_Transaction_Amount
+FROM BankTransactions;
+
+
+-- Q4. Find the highest transaction amount.
+SELECT MAX(Amount) AS Highest_Transaction_Amount
+FROM BankTransactions;
+
+
+-- Q5. Find the lowest transaction amount.
+SELECT MIN(Amount) AS Lowest_Transaction_Amount
+FROM BankTransactions;
+
+
+-- ============================================================
+-- SECTION 2: DEPOSIT AND WITHDRAWAL ANALYSIS
+-- ============================================================
+
+-- Q6. Calculate the total amount deposited by customers.
+SELECT SUM(Amount) AS Total_Deposit_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Deposit';
+
+
+-- Q7. Calculate the total amount withdrawn by customers.
+SELECT SUM(Amount) AS Total_Withdrawal_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Withdrawal';
+
+
+-- Q8. Count the total number of deposit transactions.
+SELECT COUNT(*) AS Total_Deposit_Transactions
+FROM BankTransactions
+WHERE TransactionType = 'Deposit';
+
+
+-- Q9. Count the total number of withdrawal transactions.
+SELECT COUNT(*) AS Total_Withdrawal_Transactions
+FROM BankTransactions
+WHERE TransactionType = 'Withdrawal';
+
+
+-- Q10. Calculate the average deposit amount.
+SELECT AVG(Amount) AS Average_Deposit_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Deposit';
+
+
+-- Q11. Calculate the average withdrawal amount.
+SELECT AVG(Amount) AS Average_Withdrawal_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Withdrawal';
+
+
+-- Q12. Find the highest deposit amount.
+SELECT MAX(Amount) AS Highest_Deposit_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Deposit';
+
+
+-- Q13. Find the lowest deposit amount.
+SELECT MIN(Amount) AS Lowest_Deposit_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Deposit';
+
+
+-- Q14. Find the highest withdrawal amount.
+SELECT MAX(Amount) AS Highest_Withdrawal_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Withdrawal';
+
+
+-- Q15. Find the lowest withdrawal amount.
+SELECT MIN(Amount) AS Lowest_Withdrawal_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Withdrawal';
+
+
+-- ============================================================
+-- SECTION 3: BRANCH-WISE TRANSACTION ANALYSIS
+-- ============================================================
+
+-- Q16. Count the total number of transactions in each branch.
+SELECT
+    Branch,
+    COUNT(*) AS Total_Transactions
+FROM BankTransactions
+GROUP BY Branch;
+
+
+-- Q17. Calculate the total transaction amount handled by each branch.
+SELECT
+    Branch,
+    SUM(Amount) AS Total_Transaction_Amount
+FROM BankTransactions
+GROUP BY Branch;
+
+
+-- Q18. Calculate the average transaction amount handled by each branch.
+SELECT
+    Branch,
+    AVG(Amount) AS Average_Transaction_Amount
+FROM BankTransactions
+GROUP BY Branch;
+
+
+-- Q19. Calculate the total deposit amount collected by each branch.
+SELECT
+    Branch,
+    SUM(Amount) AS Total_Deposit_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Deposit'
+GROUP BY Branch;
+
+
+-- Q20. Calculate the total withdrawal amount from each branch.
+SELECT
+    Branch,
+    SUM(Amount) AS Total_Withdrawal_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Withdrawal'
+GROUP BY Branch;
+
+
+-- ============================================================
+-- SECTION 4: CUSTOMER-WISE TRANSACTION ANALYSIS
+-- ============================================================
+
+-- Q21. Count the number of transactions performed by each customer.
+SELECT
+    CustomerName,
+    COUNT(*) AS No_Of_Transactions
+FROM BankTransactions
+GROUP BY CustomerName;
+
+
+-- Q22. Calculate the total transaction amount for each customer.
+SELECT
+    CustomerName,
+    SUM(Amount) AS Total_Transaction_Amount
+FROM BankTransactions
+GROUP BY CustomerName;
+
+
+-- Q23. Calculate the average transaction amount for each customer.
+SELECT
+    CustomerName,
+    AVG(Amount) AS Average_Transaction_Amount
+FROM BankTransactions
+GROUP BY CustomerName;
+
+
+-- ============================================================
+-- SECTION 5: TRANSACTION-TYPE ANALYSIS
+-- ============================================================
+
+-- Q24. Count the transactions for each transaction type.
+SELECT
+    TransactionType,
+    COUNT(*) AS Total_Transactions
+FROM BankTransactions
+GROUP BY TransactionType;
+
+
+-- Q25. Calculate the total amount for each transaction type.
+SELECT
+    TransactionType,
+    SUM(Amount) AS Total_Transaction_Amount
+FROM BankTransactions
+GROUP BY TransactionType;
+
+
+-- Q26. Calculate the average amount for each transaction type.
+SELECT
+    TransactionType,
+    AVG(Amount) AS Average_Transaction_Amount
+FROM BankTransactions
+GROUP BY TransactionType;
+
+
+-- ============================================================
+-- SECTION 6: FILTERING GROUPED DATA USING HAVING
+-- ============================================================
+
+-- Q27. Find branches having more than 10 transactions.
+SELECT
+    Branch,
+    COUNT(*) AS Total_Transactions
+FROM BankTransactions
+GROUP BY Branch
+HAVING COUNT(*) > 10;
+
+
+-- Q28. Find branches with a total transaction amount above 50000.
+SELECT
+    Branch,
+    SUM(Amount) AS Total_Transaction_Amount
+FROM BankTransactions
+GROUP BY Branch
+HAVING SUM(Amount) > 50000;
+
+
+-- Q29. Find customers who have performed more than one transaction.
+SELECT
+    CustomerName,
+    COUNT(*) AS Total_Transactions
+FROM BankTransactions
+GROUP BY CustomerName
+HAVING COUNT(*) > 1;
+
+
+-- ============================================================
+-- SECTION 7: CONDITIONAL AGGREGATE ANALYSIS
+-- ============================================================
+
+-- Q30. Calculate the total deposit amount for each branch.
+SELECT
+    Branch,
+    SUM(Amount) AS Total_Deposit_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Deposit'
+GROUP BY Branch;
+
+
+-- Q31. Calculate the average withdrawal amount for each branch.
+SELECT
+    Branch,
+    AVG(Amount) AS Average_Withdrawal_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Withdrawal'
+GROUP BY Branch;
+
+
+-- Q32. Count deposit transactions performed by each branch.
+SELECT
+    Branch,
+    COUNT(*) AS Total_Deposit_Transactions
+FROM BankTransactions
+WHERE TransactionType = 'Deposit'
+GROUP BY Branch;
+
+
+-- ============================================================
+-- SECTION 8: MULTIPLE AGGREGATE FUNCTIONS
+-- ============================================================
+
+-- Q33. Display transaction count, total amount, and average amount
+-- for each branch.
+SELECT
+    Branch,
+    COUNT(*) AS Total_Transactions,
+    SUM(Amount) AS Total_Amount,
+    AVG(Amount) AS Average_Amount
+FROM BankTransactions
+GROUP BY Branch;
+
+
+-- Q34. Find the highest and lowest transaction amounts for each branch.
+SELECT
+    Branch,
+    MAX(Amount) AS Highest_Transaction_Amount,
+    MIN(Amount) AS Lowest_Transaction_Amount
+FROM BankTransactions
+GROUP BY Branch;
+
+
+-- Q35. Display the total number of transactions and total amount
+-- for each transaction type.
+SELECT
+    TransactionType,
+    COUNT(*) AS Total_Transactions,
+    SUM(Amount) AS Total_Transaction_Amount
+FROM BankTransactions
+GROUP BY TransactionType;
+
+
+-- ============================================================
+-- END OF STEP 6: AGGREGATE ANALYSIS
+-- ============================================================
+```

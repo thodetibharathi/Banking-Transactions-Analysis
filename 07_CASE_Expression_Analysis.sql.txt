@@ -1,0 +1,168 @@
+-- ==========================================================
+-- PROJECT: BANKING TRANSACTIONS ANALYSIS USING SQL SERVER
+-- STEP 8: CASE EXPRESSION ANALYSIS
+-- Database: BankingAnalysis
+-- Table: BankTransactions
+-- ==========================================================
+
+USE BankingAnalysis;
+
+
+-- Q1. Classify individual transactions based on transaction amount.
+-- Business Purpose: Identify large, medium and small transactions.
+
+SELECT
+    TransactionID,
+    CustomerName,
+    Amount,
+    CASE
+        WHEN Amount > 15000 THEN 'Large Transaction'
+        WHEN Amount BETWEEN 5000 AND 15000 THEN 'Medium Transaction'
+        ELSE 'Small Transaction'
+    END AS Transaction_Category
+FROM BankTransactions;
+
+
+-- Q2. Classify customers based on their total transaction amount.
+-- Business Purpose: Identify premium, regular and basic customers.
+
+SELECT
+    CustomerName,
+    SUM(Amount) AS Total_Transaction_Amount,
+    CASE
+        WHEN SUM(Amount) > 50000 THEN 'Premium Customer'
+        WHEN SUM(Amount) BETWEEN 20000 AND 50000 THEN 'Regular Customer'
+        ELSE 'Basic Customer'
+    END AS Customer_Category
+FROM BankTransactions
+GROUP BY CustomerName;
+
+
+-- Q3. Classify branches based on their total deposit amount.
+-- Business Purpose: Identify branches with high, medium and low deposits.
+
+SELECT
+    Branch,
+    SUM(Amount) AS Total_Deposit_Amount,
+    CASE
+        WHEN SUM(Amount) > 100000 THEN 'High Deposit Branch'
+        WHEN SUM(Amount) BETWEEN 50000 AND 100000 THEN 'Medium Deposit Branch'
+        ELSE 'Low Deposit Branch'
+    END AS Branch_Category
+FROM BankTransactions
+WHERE TransactionType = 'Deposit'
+GROUP BY Branch;
+
+
+-- Q4. Classify branches based on transaction count.
+-- Business Purpose: Measure branch activity levels.
+
+SELECT
+    Branch,
+    COUNT(*) AS Total_Transactions,
+    CASE
+        WHEN COUNT(*) > 15 THEN 'High Activity'
+        WHEN COUNT(*) BETWEEN 8 AND 15 THEN 'Medium Activity'
+        ELSE 'Low Activity'
+    END AS Activity_Category
+FROM BankTransactions
+GROUP BY Branch;
+
+
+-- Q5. Classify customers based on average transaction amount.
+-- Business Purpose: Identify customers with high, medium and low average transaction values.
+
+SELECT
+    CustomerName,
+    AVG(Amount) AS Average_Transaction_Amount,
+    CASE
+        WHEN AVG(Amount) > 15000 THEN 'High Value Customer'
+        WHEN AVG(Amount) BETWEEN 7000 AND 15000 THEN 'Medium Value Customer'
+        ELSE 'Low Value Customer'
+    END AS Customer_Category
+FROM BankTransactions
+GROUP BY CustomerName;
+
+
+-- Q6. Compare total deposits and withdrawals for each branch.
+-- Business Purpose: Identify branches where deposits exceed withdrawals.
+
+SELECT
+    Branch,
+    SUM(CASE
+            WHEN TransactionType = 'Deposit' THEN Amount
+            ELSE 0
+        END) AS Total_Deposit_Amount,
+
+    SUM(CASE
+            WHEN TransactionType = 'Withdrawal' THEN Amount
+            ELSE 0
+        END) AS Total_Withdrawal_Amount,
+
+    CASE
+        WHEN SUM(CASE WHEN TransactionType = 'Deposit' THEN Amount ELSE 0 END)
+           > SUM(CASE WHEN TransactionType = 'Withdrawal' THEN Amount ELSE 0 END)
+            THEN 'Profit Making Branch'
+        ELSE 'Needs Improvement'
+    END AS Branch_Performance
+FROM BankTransactions
+GROUP BY Branch;
+
+
+-- Q7. Sort deposits before withdrawals.
+-- Business Purpose: Display deposit transactions first, followed by withdrawals.
+-- Within each transaction type, display the highest amount first.
+
+SELECT
+    TransactionID,
+    CustomerName,
+    TransactionType,
+    Amount
+FROM BankTransactions
+ORDER BY
+    CASE
+        WHEN TransactionType = 'Deposit' THEN 1
+        WHEN TransactionType = 'Withdrawal' THEN 2
+    END,
+    Amount DESC;
+
+
+-- Q8. Sort withdrawals before deposits.
+-- Business Purpose: Prioritise withdrawal transactions in the report.
+-- Within each transaction type, display the lowest amount first.
+
+SELECT
+    TransactionID,
+    CustomerName,
+    TransactionType,
+    Amount
+FROM BankTransactions
+ORDER BY
+    CASE
+        WHEN TransactionType = 'Withdrawal' THEN 1
+        WHEN TransactionType = 'Deposit' THEN 2
+    END,
+    Amount ASC;
+
+
+-- Q9. Sort transactions based on transaction amount categories.
+-- Business Purpose: Display large transactions first, followed by medium and small transactions.
+-- Within each category, display the highest amount first.
+
+SELECT
+    TransactionID,
+    CustomerName,
+    Amount
+FROM BankTransactions
+ORDER BY
+    CASE
+        WHEN Amount > 15000 THEN 1
+        WHEN Amount BETWEEN 5000 AND 15000 THEN 2
+        ELSE 3
+    END,
+    Amount DESC;
+
+
+-- ==========================================================
+-- END OF STEP 8: CASE EXPRESSION ANALYSIS
+-- ==========================================================

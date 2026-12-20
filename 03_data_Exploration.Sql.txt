@@ -1,0 +1,178 @@
+```sql
+-- ============================================================
+-- PROJECT NAME : Banking Transactions Analysis
+-- DATABASE     : BankingAnalysis
+-- TOOL         : Microsoft SQL Server (SSMS)
+-- FILE NAME    : 03_Data_Exploration.sql
+-- ============================================================
+
+-- STEP 6: DATA EXPLORATION
+--
+-- In this stage, we explore the banking transaction dataset
+-- by retrieving records from the BankTransactions table.
+--
+-- The purpose of data exploration is to understand the
+-- available data, identify different transaction types,
+-- examine transaction amounts, and explore branch-wise
+-- transaction details.
+--
+-- We use SELECT statements, filtering conditions, sorting,
+-- and TOP to retrieve relevant information from the dataset.
+--
+-- CONCEPTS USED:
+-- 1. SELECT
+-- 2. DISTINCT
+-- 3. WHERE
+-- 4. AND
+-- 5. OR
+-- 6. BETWEEN
+-- 7. IN
+-- 8. ORDER BY
+-- 9. TOP
+-- 10. Comparison Operators
+--
+-- NOTE:
+-- All queries in this section retrieve data only.
+-- They do not modify the existing records.
+
+
+-- STEP 6.1: RETRIEVING DATA
+
+-- Q1. Retrieve all records from the BankTransactions table.
+SELECT *
+FROM BankTransactions;
+
+
+-- Q2. Retrieve only customer names from the table.
+SELECT CustomerName
+FROM BankTransactions;
+
+
+-- STEP 6.2: IDENTIFYING UNIQUE VALUES
+
+-- Q3. Identify all unique branch names.
+SELECT DISTINCT Branch
+FROM BankTransactions;
+
+
+-- STEP 6.3: FILTERING TRANSACTION RECORDS
+
+-- Q4. Retrieve all deposit transactions.
+SELECT *
+FROM BankTransactions
+WHERE TransactionType = 'Deposit';
+
+
+-- Q5. Retrieve transactions where the amount is greater than 15000.
+SELECT *
+FROM BankTransactions
+WHERE Amount > 15000;
+
+
+-- Q6. Retrieve deposit transactions with an amount greater than 10000.
+SELECT *
+FROM BankTransactions
+WHERE TransactionType = 'Deposit'
+AND Amount > 10000;
+
+
+-- Q7. Retrieve both deposit and withdrawal transactions.
+SELECT *
+FROM BankTransactions
+WHERE TransactionType = 'Deposit'
+OR TransactionType = 'Withdrawal';
+
+
+-- STEP 6.4: FILTERING DATA USING BETWEEN AND IN
+
+-- Q8. Retrieve transactions with amounts between 5000 and 20000.
+SELECT *
+FROM BankTransactions
+WHERE Amount BETWEEN 5000 AND 20000;
+
+
+-- Q9. Retrieve transactions from Nellore and Chennai branches.
+SELECT *
+FROM BankTransactions
+WHERE Branch IN ('Nellore', 'Chennai');
+
+
+-- STEP 6.5: SORTING TRANSACTION RECORDS
+
+-- Q10. Arrange transactions from highest amount to lowest amount.
+SELECT *
+FROM BankTransactions
+ORDER BY Amount DESC;
+
+
+-- Q11. Arrange transactions by transaction date in ascending order.
+SELECT *
+FROM BankTransactions
+ORDER BY TransactionDate ASC;
+
+
+-- STEP 6.6: RETRIEVING TOP RECORDS
+
+-- Q12. Retrieve the top 5 highest-value transactions.
+SELECT TOP 5 *
+FROM BankTransactions
+ORDER BY Amount DESC;
+
+
+-- Q13. Retrieve the top 5 lowest-value transactions.
+SELECT TOP 5 *
+FROM BankTransactions
+ORDER BY Amount ASC;
+
+
+-- STEP 6.7: ADDITIONAL DATA FILTERING
+
+-- Q14. Retrieve withdrawal transactions below 10000.
+SELECT *
+FROM BankTransactions
+WHERE TransactionType = 'Withdrawal'
+AND Amount < 10000;
+
+
+-- Q15. Retrieve Chennai branch transactions above 5000.
+SELECT *
+FROM BankTransactions
+WHERE Branch = 'Chennai'
+AND Amount > 5000;
+
+
+-- Q16. Retrieve transactions from all branches except Chennai.
+SELECT *
+FROM BankTransactions
+WHERE Branch <> 'Chennai';
+
+
+-- Q17. Retrieve transactions with an exact amount of 10000.
+SELECT *
+FROM BankTransactions
+WHERE Amount = 10000;
+
+
+-- Q18. Retrieve transactions from Bangalore or Hyderabad branches.
+SELECT *
+FROM BankTransactions
+WHERE Branch = 'Bangalore'
+OR Branch = 'Hyderabad';
+
+
+-- Q19. Retrieve the top 10 most recent transactions.
+SELECT TOP 10 *
+FROM BankTransactions
+ORDER BY TransactionDate DESC;
+
+
+-- Q20. Arrange all transactions alphabetically by customer name.
+SELECT *
+FROM BankTransactions
+ORDER BY CustomerName ASC;
+
+
+-- ============================================================
+-- END OF STEP 3: DATA EXPLORATION
+-- ============================================================
+```

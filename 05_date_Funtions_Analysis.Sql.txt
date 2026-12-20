@@ -1,0 +1,282 @@
+# ============================================================
+# PROJECT NAME : Banking Transactions Analysis
+# DATABASE     : BankingAnalysis
+# TOOL         : Microsoft SQL Server (SSMS)
+# FILE NAME    : 05_Date_Function_Analysis.sql
+# ============================================================
+
+-- STEP 7: DATE FUNCTION ANALYSIS
+--
+-- In this stage, we analyse banking transactions based
+-- on transaction dates and time periods.
+--
+-- The objective is to understand monthly transaction
+-- trends, deposit and withdrawal patterns, branch-wise
+-- performance, and customer transaction activity.
+--
+-- Date functions help us extract date information,
+-- calculate date differences, and filter transactions
+-- within specific time periods.
+--
+-- CONCEPTS USED:
+-- 1. GETDATE()
+-- 2. YEAR()
+-- 3. MONTH()
+-- 4. DAY()
+-- 5. DATEPART()
+-- 6. DATENAME()
+-- 7. DATEADD()
+-- 8. DATEDIFF()
+-- 9. EOMONTH()
+-- 10. COUNT()
+-- 11. SUM()
+-- 12. AVG()
+-- 13. MIN()
+-- 14. MAX()
+-- 15. GROUP BY
+-- 16. HAVING
+-- 17. ORDER BY
+--
+-- NOTE:
+-- All queries in this section are used for data analysis.
+-- They do not modify the original banking records.
+
+USE BankingAnalysis;
+
+-- ============================================================
+-- SECTION 1: YEAR-WISE AND MONTH-WISE TRANSACTION ANALYSIS
+-- ============================================================
+
+-- Q1. Find all transactions that occurred in the year 2026.
+SELECT *
+FROM BankTransactions
+WHERE YEAR(TransactionDate) = 2026;
+
+-- Q2. Display the total number of transactions for each year.
+SELECT
+    YEAR(TransactionDate) AS Transaction_Year,
+    COUNT(*) AS Total_Transactions
+FROM BankTransactions
+GROUP BY YEAR(TransactionDate);
+
+-- Q3. Find the total transaction amount for each month.
+SELECT
+    YEAR(TransactionDate) AS Transaction_Year,
+    MONTH(TransactionDate) AS Transaction_Month,
+    SUM(Amount) AS Total_Transaction_Amount
+FROM BankTransactions
+GROUP BY YEAR(TransactionDate), MONTH(TransactionDate)
+ORDER BY Transaction_Year, Transaction_Month;
+
+-- Q4. Identify the month that recorded the highest number of transactions.
+SELECT TOP 1
+    YEAR(TransactionDate) AS Transaction_Year,
+    MONTH(TransactionDate) AS Transaction_Month,
+    COUNT(*) AS Total_Transactions
+FROM BankTransactions
+GROUP BY YEAR(TransactionDate), MONTH(TransactionDate)
+ORDER BY COUNT(*) DESC;
+
+-- Q5. Identify the month that recorded the lowest number of transactions.
+SELECT TOP 1
+    YEAR(TransactionDate) AS Transaction_Year,
+    MONTH(TransactionDate) AS Transaction_Month,
+    COUNT(*) AS Total_Transactions
+FROM BankTransactions
+GROUP BY YEAR(TransactionDate), MONTH(TransactionDate)
+ORDER BY COUNT(*) ASC;
+
+
+-- ============================================================
+-- SECTION 2: MONTHLY DEPOSIT AND WITHDRAWAL ANALYSIS
+-- ============================================================
+
+-- Q6. Calculate the total deposit amount for each month.
+SELECT
+    YEAR(TransactionDate) AS Transaction_Year,
+    MONTH(TransactionDate) AS Transaction_Month,
+    SUM(Amount) AS Total_Deposit_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Deposit'
+GROUP BY YEAR(TransactionDate), MONTH(TransactionDate)
+ORDER BY Transaction_Year, Transaction_Month;
+
+-- Q7. Calculate the total withdrawal amount for each month.
+SELECT
+    YEAR(TransactionDate) AS Transaction_Year,
+    MONTH(TransactionDate) AS Transaction_Month,
+    SUM(Amount) AS Total_Withdrawal_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Withdrawal'
+GROUP BY YEAR(TransactionDate), MONTH(TransactionDate)
+ORDER BY Transaction_Year, Transaction_Month;
+
+-- Q8. Find the average transaction amount for each month.
+SELECT
+    YEAR(TransactionDate) AS Transaction_Year,
+    MONTH(TransactionDate) AS Transaction_Month,
+    AVG(Amount) AS Average_Transaction_Amount
+FROM BankTransactions
+GROUP BY YEAR(TransactionDate), MONTH(TransactionDate)
+ORDER BY Transaction_Year, Transaction_Month;
+
+-- Q9. Count deposit and withdrawal transactions for each month.
+SELECT
+    YEAR(TransactionDate) AS Transaction_Year,
+    MONTH(TransactionDate) AS Transaction_Month,
+    TransactionType,
+    COUNT(*) AS Total_Transactions
+FROM BankTransactions
+GROUP BY YEAR(TransactionDate), MONTH(TransactionDate), TransactionType
+ORDER BY Transaction_Year, Transaction_Month;
+
+-- Q10. Identify the month with the highest total deposit amount.
+SELECT TOP 1
+    YEAR(TransactionDate) AS Transaction_Year,
+    MONTH(TransactionDate) AS Transaction_Month,
+    SUM(Amount) AS Total_Deposit_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Deposit'
+GROUP BY YEAR(TransactionDate), MONTH(TransactionDate)
+ORDER BY SUM(Amount) DESC;
+
+
+-- ============================================================
+-- SECTION 3: BRANCH-WISE DATE ANALYSIS
+-- ============================================================
+
+-- Q11. Calculate the total transaction amount for each branch during each month.
+SELECT
+    Branch,
+    YEAR(TransactionDate) AS Transaction_Year,
+    MONTH(TransactionDate) AS Transaction_Month,
+    SUM(Amount) AS Total_Transaction_Amount
+FROM BankTransactions
+GROUP BY Branch, YEAR(TransactionDate), MONTH(TransactionDate)
+ORDER BY Branch, Transaction_Year, Transaction_Month;
+
+-- Q12. Count the number of transactions performed by each branch in each month.
+SELECT
+    Branch,
+    YEAR(TransactionDate) AS Transaction_Year,
+    MONTH(TransactionDate) AS Transaction_Month,
+    COUNT(*) AS Total_Transactions
+FROM BankTransactions
+GROUP BY Branch, YEAR(TransactionDate), MONTH(TransactionDate)
+ORDER BY Branch, Transaction_Year, Transaction_Month;
+
+-- Q13. Calculate the total deposit amount for each branch during each month.
+SELECT
+    Branch,
+    YEAR(TransactionDate) AS Transaction_Year,
+    MONTH(TransactionDate) AS Transaction_Month,
+    SUM(Amount) AS Total_Deposit_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Deposit'
+GROUP BY Branch, YEAR(TransactionDate), MONTH(TransactionDate)
+ORDER BY Branch, Transaction_Year, Transaction_Month;
+
+-- Q14. Calculate the total deposit amount for each branch during 2026.
+SELECT
+    Branch,
+    SUM(Amount) AS Total_Deposit_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Deposit'
+AND YEAR(TransactionDate) = 2026
+GROUP BY Branch;
+
+-- Q15. Calculate the total withdrawal amount for each branch during 2026.
+SELECT
+    Branch,
+    SUM(Amount) AS Total_Withdrawal_Amount
+FROM BankTransactions
+WHERE TransactionType = 'Withdrawal'
+AND YEAR(TransactionDate) = 2026
+GROUP BY Branch;
+
+
+-- ============================================================
+-- SECTION 4: CUSTOMER-WISE DATE ANALYSIS
+-- ============================================================
+
+-- Q16. Find the first transaction date of each customer.
+SELECT
+    CustomerName,
+    MIN(TransactionDate) AS First_Transaction_Date
+FROM BankTransactions
+GROUP BY CustomerName;
+
+-- Q17. Find the most recent transaction date of each customer.
+SELECT
+    CustomerName,
+    MAX(TransactionDate) AS Last_Transaction_Date
+FROM BankTransactions
+GROUP BY CustomerName;
+
+-- Q18. Calculate the number of days since each customer's last transaction.
+SELECT
+    CustomerName,
+    MAX(TransactionDate) AS Last_Transaction_Date,
+    DATEDIFF(DAY, MAX(TransactionDate), GETDATE()) AS Days_Since_Last_Transaction
+FROM BankTransactions
+GROUP BY CustomerName;
+
+-- Q19. Identify customers who have not performed a transaction in the last 30 days.
+SELECT
+    CustomerName,
+    MAX(TransactionDate) AS Last_Transaction_Date
+FROM BankTransactions
+GROUP BY CustomerName
+HAVING MAX(TransactionDate) < DATEADD(DAY, -30, GETDATE());
+
+-- Q20. Find customers who performed transactions in more than one month.
+SELECT
+    CustomerName,
+    COUNT(DISTINCT MONTH(TransactionDate)) AS Number_Of_Months
+FROM BankTransactions
+GROUP BY CustomerName
+HAVING COUNT(DISTINCT MONTH(TransactionDate)) > 1;
+
+
+-- ============================================================
+-- SECTION 5: DATE RANGE AND WEEKDAY ANALYSIS
+-- ============================================================
+
+-- Q21. Find transactions that occurred during the last 30 days.
+SELECT *
+FROM BankTransactions
+WHERE TransactionDate >= DATEADD(DAY, -30, GETDATE())
+AND TransactionDate <= GETDATE();
+
+-- Q22. Find transactions that occurred during the last 3 months.
+SELECT *
+FROM BankTransactions
+WHERE TransactionDate >= DATEADD(MONTH, -3, GETDATE())
+AND TransactionDate <= GETDATE();
+
+-- Q23. Find the total number of transactions performed on each weekday.
+SELECT
+    DATENAME(WEEKDAY, TransactionDate) AS Weekday_Name,
+    COUNT(*) AS Total_Transactions
+FROM BankTransactions
+GROUP BY DATENAME(WEEKDAY, TransactionDate);
+
+-- Q24. Identify the weekday with the highest total transaction amount.
+SELECT TOP 1
+    DATENAME(WEEKDAY, TransactionDate) AS Weekday_Name,
+    SUM(Amount) AS Total_Transaction_Amount
+FROM BankTransactions
+GROUP BY DATENAME(WEEKDAY, TransactionDate)
+ORDER BY SUM(Amount) DESC;
+
+-- Q25. Find the last transaction date recorded in each branch.
+SELECT
+    Branch,
+    MAX(TransactionDate) AS Last_Transaction_Date
+FROM BankTransactions
+GROUP BY Branch;
+
+
+-- ============================================================
+-- END OF STEP 7: DATE FUNCTION ANALYSIS
+-- ============================================================

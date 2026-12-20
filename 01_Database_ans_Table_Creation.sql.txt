@@ -1,0 +1,42 @@
+                                PROJECT: BANKING TRANSACTION ANALYSIS USING SQL SERVER 
+
+
+
+--BANKING TRANSACTION ANALYSIS USING SQL SERVER
+
+
+-- ==================================================
+-- PROJECT NAME: Banking Transactions Analysis
+-- DATABASE: BankingAnalysis
+-- TOOL: SQL Server
+-- ==================================================
+
+
+-- STEP 1: Database Creation
+
+CREATE DATABASE BankingAnalysis;
+
+
+-- STEP 2: Selecting Database for Data Analysis
+
+USE BankingAnalysis;
+
+
+-- STEP 3: Creating Bank Transactions Table
+-- The table contains 8 columns to store transaction details.
+
+CREATE TABLE BankTransactions
+(
+    TransactionID INT,
+    CustomerName VARCHAR(50),
+    AccountNumber VARCHAR(20),
+    TransactionType VARCHAR(20),
+    Amount DECIMAL(10,2),
+    TransactionDate DATE,
+    Branch VARCHAR(50),
+    Description VARCHAR(100)
+);
+
+
+
+

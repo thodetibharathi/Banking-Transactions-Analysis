@@ -1,0 +1,81 @@
+
+-- ==================================================
+-- PROJECT NAME: Banking Transactions Analysis
+-- DATABASE: BankingAnalysis
+-- TOOL: SQL Server
+-- ==================================================
+
+
+-- STEP 4: Inserting Banking Transaction Records
+-- Total records: 50
+
+-- STEP 4.1: Inserting First 10 Records
+
+INSERT INTO BankTransactions
+(TransactionID, CustomerName, AccountNumber,
+ TransactionType, Amount, TransactionDate,
+ Branch, Description)
+VALUES
+(1, 'Ravi', '001234567890', 'Deposit', 15000, '2026-01-05', 'Chennai', 'Salary'),
+(2, 'Priya', '001234567891', 'Withdrawal', 5000, '2026-01-08', 'Nellore', 'Shopping'),
+(3, 'Arun', '001234567892', 'Deposit', 25000, '2026-01-12', 'Hyderabad', 'Business'),
+(4, 'Sneha', '001234567893', 'Withdrawal', 3000, '2026-01-15', 'Chennai', 'Food'),
+(5, 'Kiran', '001234567894', 'Deposit', 12000, '2026-02-02', 'Bangalore', 'Salary'),
+(6, 'Divya', '001234567895', 'Withdrawal', 7000, '2026-02-10', 'Nellore', 'Rent'),
+(7, 'Manoj', '001234567896', 'Deposit', 30000, '2026-02-15', 'Hyderabad', 'Savings'),
+(8, 'Anu', '001234567897', 'Withdrawal', 2000, '2026-02-20', 'Chennai', 'Shopping'),
+(9, 'Rahul', '001234567898', 'Deposit', 18000, '2026-03-01', 'Bangalore', 'Salary'),
+(10, 'Keerthi', '001234567899', 'Withdrawal', 4000, '2026-03-05', 'Nellore', 'Bills');
+
+-- STEP 4.2: Inserting Remaining 40 Records
+
+INSERT INTO BankTransactions
+(TransactionID, CustomerName, AccountNumber, TransactionType,
+ Amount, TransactionDate, Branch, Description)
+VALUES
+(11,'Vijay','001234567900','Deposit',22000,'2026-03-10','Chennai','Salary'),
+(12,'Meena','001234567901','Withdrawal',3500,'2026-03-15','Nellore','Shopping'),
+(13,'Suresh','001234567902','Deposit',18000,'2026-04-02','Hyderabad','Business'),
+(14,'Lakshmi','001234567903','Withdrawal',4500,'2026-04-08','Bangalore','Bills'),
+(15,'Ajay','001234567904','Deposit',27000,'2026-04-12','Chennai','Salary'),
+(16,'Pooja','001234567905','Withdrawal',6000,'2026-04-18','Nellore','Rent'),
+(17,'Ramesh','001234567906','Deposit',32000,'2026-05-01','Hyderabad','Savings'),
+(18,'Swathi','001234567907','Withdrawal',2500,'2026-05-05','Chennai','Food'),
+(19,'Naveen','001234567908','Deposit',14000,'2026-05-12','Bangalore','Salary'),
+(20,'Kavya','001234567909','Withdrawal',5500,'2026-05-20','Nellore','Shopping'),
+(21,'Gopal','001234567910','Deposit',21000,'2026-06-02','Chennai','Business'),
+(22,'Harini','001234567911','Withdrawal',3000,'2026-06-08','Hyderabad','Bills'),
+(23,'Mohan','001234567912','Deposit',26000,'2026-06-15','Bangalore','Salary'),
+(24,'Deepa','001234567913','Withdrawal',8000,'2026-06-20','Nellore','Rent'),
+(25,'Karthik','001234567914','Deposit',35000,'2026-07-01','Chennai','Savings'),
+(26,'Nisha','001234567915','Withdrawal',4500,'2026-07-06','Hyderabad','Shopping'),
+(27,'Prakash','001234567916','Deposit',16000,'2026-07-12','Bangalore','Salary'),
+(28,'Siri','001234567917','Withdrawal',2000,'2026-07-18','Chennai','Food'),
+(29,'Rohit','001234567918','Deposit',24000,'2026-08-02','Nellore','Business'),
+(30,'Anitha','001234567919','Withdrawal',6500,'2026-08-10','Hyderabad','Bills'),
+(31,'Dinesh','001234567920','Deposit',29000,'2026-08-15','Chennai','Salary'),
+(32,'Geetha','001234567921','Withdrawal',4000,'2026-08-20','Bangalore','Shopping'),
+(33,'Surya','001234567922','Deposit',19000,'2026-09-01','Nellore','Savings'),
+(34,'Madhavi','001234567923','Withdrawal',7500,'2026-09-08','Hyderabad','Rent'),
+(35,'Tarun','001234567924','Deposit',31000,'2026-09-15','Chennai','Business'),
+(36,'Bhavya','001234567925','Withdrawal',3500,'2026-09-20','Bangalore','Food'),
+(37,'Pavan','001234567926','Deposit',23000,'2026-10-02','Hyderabad','Salary'),
+(38,'Sandhya','001234567927','Withdrawal',5000,'2026-10-08','Nellore','Bills'),
+(39,'Chandra','001234567928','Deposit',28000,'2026-10-15','Bangalore','Savings'),
+(40,'Asha','001234567929','Withdrawal',2500,'2026-10-20','Chennai','Food'),
+(41,'Varun','001234567930','Deposit',17000,'2026-11-02','Nellore','Salary'),
+(42,'Rani','001234567931','Withdrawal',6000,'2026-11-08','Hyderabad','Shopping'),
+(43,'Sanjay','001234567932','Deposit',33000,'2026-11-15','Chennai','Business'),
+(44,'Neha','001234567933','Withdrawal',4000,'2026-11-20','Bangalore','Rent'),
+(45,'Mahesh','001234567934','Deposit',25000,'2026-12-01','Hyderabad','Savings'),
+(46,'Rekha','001234567935','Withdrawal',3500,'2026-12-05','Nellore','Food'),
+(47,'Abhi','001234567936','Deposit',20000,'2026-12-08','Bangalore','Salary'),
+(48,'Suma','001234567937','Withdrawal',5500,'2026-12-10','Chennai','Bills'),
+(49,'Nitin','001234567938','Deposit',36000,'2026-12-11','Hyderabad','Business'),
+(50,'Pallavi','001234567939','Withdrawal',7000,'2026-12-12','Nellore','Shopping');
+
+
+-- Checking whether all 50 records are inserted successfully
+
+SELECT COUNT(*) AS TotalRecords
+FROM BankTransactions;

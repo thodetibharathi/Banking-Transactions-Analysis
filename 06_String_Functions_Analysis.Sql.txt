@@ -1,0 +1,280 @@
+```sql
+-- ==========================================================
+-- PROJECT: BANKING TRANSACTIONS ANALYSIS USING SQL SERVER
+-- STEP 6: STRING FUNCTION ANALYSIS
+-- Database: BankingAnalysis
+-- Table: BankTransactions
+-- ==========================================================
+
+USE BankingAnalysis;
+
+
+-- ==========================================================
+-- LEVEL 1: BASIC STRING OPERATIONS
+-- ==========================================================
+
+-- Q1. Display all customer names in uppercase.
+
+SELECT
+    UPPER(CustomerName) AS Uppercase_Name
+FROM BankTransactions;
+
+
+-- Q2. Display all customer names in lowercase.
+
+SELECT
+    LOWER(CustomerName) AS Lowercase_Name
+FROM BankTransactions;
+
+
+-- Q3. Display each customer name along with its length.
+
+SELECT
+    CustomerName,
+    LEN(CustomerName) AS Name_Length
+FROM BankTransactions;
+
+
+-- Q4. Display the first 3 characters of each customer name.
+
+SELECT
+    CustomerName,
+    LEFT(CustomerName, 3) AS First_Three_Characters
+FROM BankTransactions;
+
+
+-- Q5. Display the last 3 characters of each customer name.
+
+SELECT
+    CustomerName,
+    RIGHT(CustomerName, 3) AS Last_Three_Characters
+FROM BankTransactions;
+
+
+-- Q6. Extract the first 4 characters of each branch name.
+
+SELECT
+    Branch,
+    LEFT(Branch, 4) AS Branch_Code
+FROM BankTransactions;
+
+
+-- Q7. Display customer names and the first 2 characters of account numbers.
+
+SELECT
+    CustomerName,
+    LEFT(AccountNumber, 2) AS Account_Prefix
+FROM BankTransactions;
+
+
+-- Q8. Extract 3 characters from each customer name, starting from the second character.
+
+SELECT
+    CustomerName,
+    SUBSTRING(CustomerName, 2, 3) AS Extracted_Characters
+FROM BankTransactions;
+
+
+-- ==========================================================
+-- LEVEL 2: STRING MANIPULATION
+-- ==========================================================
+
+-- Q9. Combine customer names and account numbers into one column.
+
+SELECT
+    CONCAT(CustomerName, ' ', AccountNumber) AS Customer_Account_Details
+FROM BankTransactions;
+
+
+-- Q10. Display customer names and transaction types in uppercase.
+
+SELECT
+    UPPER(CustomerName) AS Customer_Name,
+    UPPER(TransactionType) AS Transaction_Type
+FROM BankTransactions;
+
+
+-- Q11. Replace Deposit with Credit in the TransactionType column.
+
+SELECT
+    REPLACE(TransactionType, 'Deposit', 'Credit') AS Updated_Transaction_Type
+FROM BankTransactions;
+
+
+-- Q12. Replace Withdrawal with Debit in the TransactionType column.
+
+SELECT
+    REPLACE(TransactionType, 'Withdrawal', 'Debit') AS Updated_Transaction_Type
+FROM BankTransactions;
+
+
+-- Q13. Display the first 5 characters of each branch name.
+
+SELECT
+    Branch,
+    LEFT(Branch, 5) AS First_Five_Characters
+FROM BankTransactions;
+
+
+-- Q14. Display the last 4 digits of each account number.
+
+SELECT
+    AccountNumber,
+    RIGHT(AccountNumber, 4) AS Last_Four_Digits
+FROM BankTransactions;
+
+
+-- Q15. Combine CustomerName, Branch and TransactionType using hyphens.
+
+SELECT
+    CONCAT(CustomerName, '-', Branch, '-', TransactionType) AS Transaction_Details
+FROM BankTransactions;
+
+
+-- ==========================================================
+-- LEVEL 3: STRING SEARCHING
+-- ==========================================================
+
+-- Q16. Find customers whose names contain the letter 'a'.
+
+SELECT
+    CustomerName
+FROM BankTransactions
+WHERE CustomerName LIKE '%a%';
+
+
+-- Q17. Find customers whose names start with 'A'.
+
+SELECT
+    CustomerName
+FROM BankTransactions
+WHERE CustomerName LIKE 'A%';
+
+
+-- Q18. Find customers whose names end with 'i'.
+
+SELECT
+    CustomerName
+FROM BankTransactions
+WHERE CustomerName LIKE '%i';
+
+
+-- Q19. Display the position of the letter 'a' in each customer name.
+
+SELECT
+    CustomerName,
+    CHARINDEX('a', CustomerName) AS Character_Position
+FROM BankTransactions;
+
+
+-- Q20. Find transaction descriptions containing the word 'payment'.
+
+SELECT
+    Description
+FROM BankTransactions
+WHERE Description LIKE '%payment%';
+
+
+-- Q21. Find customer names containing exactly 5 characters.
+
+SELECT
+    CustomerName
+FROM BankTransactions
+WHERE LEN(CustomerName) = 5;
+
+
+-- ==========================================================
+-- LEVEL 4: BUSINESS-ORIENTED STRING ANALYSIS
+-- ==========================================================
+
+-- Q22. Display customer names in uppercase and the last 4 account digits.
+
+SELECT
+    UPPER(CustomerName) AS Customer_Name,
+    RIGHT(AccountNumber, 4) AS Account_Last_Four_Digits
+FROM BankTransactions;
+
+
+-- Q23. Create a customer reference using the first 3 name characters
+-- and the last 4 account number digits.
+
+SELECT
+    CONCAT(LEFT(CustomerName, 3), '-', RIGHT(AccountNumber, 4))
+        AS Customer_Reference
+FROM BankTransactions;
+
+
+-- Q24. Display customer names and their lengths.
+-- Sort by name length from highest to lowest.
+
+SELECT
+    CustomerName,
+    LEN(CustomerName) AS Name_Length
+FROM BankTransactions
+ORDER BY LEN(CustomerName) DESC;
+
+
+-- Q25. Create a transaction label using TransactionID,
+-- first 3 customer name characters and first 4 transaction type characters.
+
+SELECT
+    CONCAT(
+        TransactionID, '-',
+        LEFT(CustomerName, 3), '-',
+        LEFT(TransactionType, 4)
+    ) AS Transaction_Label
+FROM BankTransactions;
+
+
+-- Q26. Find transactions where the description contains 'transfer'.
+
+SELECT
+    *
+FROM BankTransactions
+WHERE Description LIKE '%transfer%';
+
+
+-- Q27. Display the first word of each transaction description.
+-- Handle descriptions that do not contain spaces.
+
+SELECT
+    Description,
+    CASE
+        WHEN CHARINDEX(' ', Description) = 0
+            THEN Description
+        ELSE LEFT(Description, CHARINDEX(' ', Description) - 1)
+    END AS First_Word
+FROM BankTransactions;
+
+
+-- Q28. Replace spaces in customer names with underscores.
+
+SELECT
+    REPLACE(CustomerName, ' ', '_') AS Updated_Customer_Name
+FROM BankTransactions;
+
+
+-- Q29. Display branch names in lowercase and transaction types in uppercase.
+
+SELECT
+    LOWER(Branch) AS Branch_Name,
+    UPPER(TransactionType) AS Transaction_Type
+FROM BankTransactions;
+
+
+-- Q30. Create a formatted transaction reference using:
+-- First 3 branch characters, last 4 account digits and TransactionID.
+
+SELECT
+    CONCAT(
+        LEFT(Branch, 3), '-',
+        RIGHT(AccountNumber, 4), '-',
+        TransactionID
+    ) AS Transaction_Reference
+FROM BankTransactions;
+
+
+-- ==========================================================
+-- END OF STEP 6: STRING FUNCTION ANALYSIS
+-- ==========================================================
+```
